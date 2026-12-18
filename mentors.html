@@ -13,14 +13,50 @@
         <div class="nav-left">
             <div class="logo-container">
                 <a href="index.html">
-                    <img src="NUS_logo.jpg" alt="NUS Logo"><img src="SPS-Logo.png" alt="SPS Logo">
+                    <img src="images/logos/NUS_logo.jpg" alt="NUS Logo"><img src="images/logos/SPS-Logo.png" alt="SPS Logo">
                 </a>
             </div>
             <div class="nav-links">
-                <a href="about.html" class="active">About Us</a>
-                <a href="#">Admissions</a>
-                <a href="#">Current Students</a>
-                <a href="#">Alumni</a>
+                <div class="dropdown">
+                    <span class="dropdown-toggle">About Us <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="onv.html">Overview & Vision</a>
+                        <a href="history.html">Our History</a>
+                        <a href="mentors.html">Our Mentors</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <span class="dropdown-toggle">Admissions <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="apply.html">How to Apply</a>
+                        <a href="faq.html">FAQ</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <span class="dropdown-toggle">Current Students <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="curriculum.html">Curriculum</a>
+                        <a href="resources.html">Student Resources</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <span class="dropdown-toggle">Alumni <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="spotlight.html">Alumni Spotlight</a>
+                        <a href="network.html">Alumni Network</a>
+                    </div>
+                </div>
+
+                <div class="dropdown sps30-dropdown">
+                    <span class="dropdown-toggle">SPS30 <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="sps30-events.html">30th Anniversary Events</a>
+                        <a href="sps30-history.html">30 Years of SPS</a>
+                    </div>
+                </div>
             </div>
         </div>
         <div class="nav-links">
@@ -33,22 +69,10 @@
         </div>
     </nav>
 
-    <section class="hero-banner" style="background-image: url('homepage.JPG');">
-        <h1>About Us</h1>
+    <section class="hero-banner" style="background-image: url('images/homepage.JPG');">
+        <h1 style="color: #fff !important;">Our Mentors</h1>
     </section>
 
-    <section class="polygon-container">
-        <div class="polygon-img">
-            <img src="aboutus.JPG" alt="About Us">
-        </div>
-        <div>
-            <h2 style="color: var(--nav-bg); font-size: 2rem; margin-top: 0;">Who We Are</h2>
-            <p style="font-size: 1.1rem; line-height: 1.6; color: var(--text-muted);">
-                SPS was created in 1996, housed under the Faculty of Science, to fast-track enthusiastic students into science research. Since then, SPS has evolved into a melting pot for the sciences where students from different disciplines form a tight-knit community. One of the unique features of SPS is the student mentorship programme, where senior students take on the responsibilities of running SPS.
-                If you are curious, enjoy learning new things and love science, then the SPS journey will not only be exciting and fun and but also rewarding. 
-            </p>
-        </div>
-    </section>
 
     <section class="encyclopedia-section">
         <h2 class="encyclopedia-header">Our Mentors</h2>
@@ -64,7 +88,7 @@
         <div class="mentor-grid" id="mentor-grid">
             
             <div class="mentor-card" data-category="junior">
-                <img src="sherman.JPG" alt="Mentor">
+                <img src="images/mentors/sherman.JPG" alt="Mentor">
                 <div class="mentor-overlay">
                     <div class="mentor-name">Sherman Yeo</div>
                     <div class="mentor-details">
@@ -76,7 +100,7 @@
             </div>
 
             <div class="mentor-card" data-category="senior">
-                <img src="SPS-Logo.png" alt="Mentor">
+                <img src="images/logos/SPS-Logo.png" alt="Mentor">
                 <div class="mentor-overlay">
                     <div class="mentor-name">Terence Tan</div>
                     <div class="mentor-details">
@@ -88,7 +112,7 @@
             </div>
 
             <div class="mentor-card" data-category="graduate">
-                <img src="SPS-Logo.png" alt="Mentor">
+                <img src="images/logos/SPS-Logo.png" alt="Mentor">
                 <div class="mentor-overlay">
                     <div class="mentor-name">Alefiya Dohadwala</div>
                     <div class="mentor-details">
@@ -100,7 +124,7 @@
             </div>
             
             <div class="mentor-card" data-category="head">
-                <img src="zhenting.png" alt="Mentor">
+                <img src="images/mentors/zhenting.png" alt="Mentor">
                 <div class="mentor-overlay">
                     <div class="mentor-name">Zhen Ting Kow</div>
                     <div class="mentor-details">

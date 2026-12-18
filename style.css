@@ -1,6 +1,6 @@
 :root {
     --sps-blue: #99b4c9; 
-    --sps-gold: #D4AF37; 
+    --sps-gold: #B8860B; 
     --bg-white: #FFFFFF;
     --text-dark: #1a1a1a;
     --text-muted: #555555;
@@ -71,7 +71,7 @@ body, html {
 
 /* Mentor Encyclopedia */
 .encyclopedia-section { max-width: 1300px; margin: 60px auto; padding: 0 20px; }
-.encyclopedia-header { text-align: center; font-size: 2.5rem; margin-bottom: 20px; color: var(--text-dark); font-weight: bold; text-transform: uppercase; }
+.encyclopedia-header { text-align: center; font-size: 2.5rem; margin-bottom: 20px; color: var(--text-dark); font-weight: bold; }
 .filters { display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; flex-wrap: wrap; }
 .filter-btn { padding: 10px 20px; border: 2px solid var(--sps-blue); background: transparent; cursor: pointer; font-weight: bold; text-transform: uppercase; transition: 0.3s; color: var(--text-dark); }
 .filter-btn:hover, .filter-btn.active { background: var(--sps-blue); color: #fff; }
@@ -92,3 +92,145 @@ body, html {
 .mentor-card[data-category="head"] {
     order: -1;
 }
+
+/* Dropdown Navigation */
+.dropdown {
+    position: relative;
+    padding: 10px 0; /* Keeps hover active when moving mouse down */
+}
+.dropdown-toggle {
+    color: var(--text-dark);
+    font-weight: 600;
+    font-size: 0.9rem;
+    text-transform: uppercase;
+    cursor: default;
+    display: flex;
+    align-items: center;
+    gap: 5px;
+    -webkit-font-smoothing: antialiased;
+}
+.dropdown-toggle i {
+    font-size: 0.7rem;
+}
+.dropdown-menu {
+    display: none;
+    position: absolute;
+    top: 100%;
+    left: 0;
+    background-color: #FFFFFF;
+    min-width: 210px;
+    box-shadow: 0 8px 16px rgba(0, 0, 0, 0.12);
+    border-top: 3px solid var(--sps-blue);
+    flex-direction: column;
+    z-index: 1001;
+}
+.dropdown:hover .dropdown-menu {
+    display: flex;
+}
+.dropdown-menu a {
+    padding: 12px 18px;
+    font-size: 0.85rem;
+    color: var(--text-dark);
+    border-bottom: 1px solid #f0f0f0;
+}
+.dropdown-menu a:hover {
+    background-color: #f7f9fb;
+    color: var(--sps-blue);
+}
+
+/* SPS30 Gold Dropdown Override */
+.dropdown.sps30-dropdown .dropdown-toggle {
+    color: #B8860B;
+    font-weight: 700;
+}
+.dropdown.sps30-dropdown .dropdown-menu {
+    border-top-color: #B8860B;
+}
+.dropdown.sps30-dropdown .dropdown-menu a:hover {
+    color: #B8860B;
+    background-color: #fdfbf3;
+}
+
+/* Opposite slant for right-aligned images */
+.polygon-img.slant-right {
+    clip-path: polygon(0 0, 90% 0, 100% 100%, 10% 100%);
+}
+
+/* Stacked: Wide Polygon Image on Top, Text Below */
+.polygon-stacked {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 0 20px;
+    text-align: center;
+}
+.polygon-banner {
+    width: 100%;
+    height: 300px;
+    clip-path: polygon(5% 0, 100% 0, 95% 100%, 0% 100%);
+    overflow: hidden;
+    margin-bottom: 25px;
+}
+.polygon-banner img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+/* 2 Headers & Subheaders Separated by a Vertical Line */
+.split-section {
+    max-width: 1000px;
+    margin: 60px auto;
+    padding: 40px 20px;
+    display: flex;
+    align-items: stretch;
+    gap: 40px;
+}
+.split-col {
+    flex: 1;
+}
+.split-divider {
+    width: 2px;
+    background-color: var(--sps-blue);
+}
+.split-col h2 {
+    font-size: 2rem;
+    margin: 0 0 8px 0;
+}
+.split-col h4 {
+    font-size: 1rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    color: var(--sps-blue) !important;
+    margin: 0 0 15px 0;
+}
+.split-col p {
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text-muted);
+    margin: 0;
+}
+
+/* Centered Text Box (No Image) */
+.text-box {
+    max-width: 800px;
+    margin: 60px auto;
+    padding: 35px 40px;
+    background-color: #f9f9f9;
+    border-left: 4px solid var(--sps-blue);
+}
+.text-box h2 {
+    font-size: 2rem;
+    margin: 0 0 15px 0;
+}
+.text-box p {
+    font-size: 1.1rem;
+    line-height: 1.6;
+    color: var(--text-dark);
+    margin: 0 0 15px 0;
+}
+
+/* Alignment Utility Classes */
+.text-left { text-align: left; }
+.text-center { text-align: center; }
+.text-right { text-align: right; }
+.text-justify { text-align: justify; line-height: 1.6;}
