@@ -904,17 +904,16 @@ html, body {
 .hamburger { display: none; }
 
 @media (max-width: 768px) {
-    /* 1. Compact Mobile Navbar */
     .navbar {
         flex-direction: row;
         flex-wrap: wrap;
         justify-content: space-between;
         align-items: center;
-        padding: 10px 16px;
+        padding: 10px 20px;
     }
     .nav-left { display: contents; }
     .logo-container { order: 1; }
-    .logo-container img { height: 38px !important; width: auto; }
+    .logo-container img { height: 40px !important; width: auto; }
     .hamburger {
         display: block;
         order: 2;
