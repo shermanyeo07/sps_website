@@ -1307,7 +1307,7 @@ html, body {
 .hamburger { display: none; }
 
 /* 1. Hamburger Navbar & Dropdowns (iPads & Phones <= 1366px) */
-@media (max-width: 1366px) {
+@media (max-width: 1024px), ((max-width: 1366px) and (pointer: coarse)) {
     .navbar {
         flex-direction: row;
         flex-wrap: wrap;
