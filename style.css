@@ -907,6 +907,7 @@ html, body {
 
 .hamburger { display: none; }
 
+/* 1. Hamburger Navbar & Dropdowns (iPads & Phones <= 1366px) */
 @media (max-width: 1366px) {
     .navbar {
         flex-direction: row;
@@ -944,9 +945,24 @@ html, body {
         padding-left: 14px;
         display: none;
     }
-    .dropdown.open .dropdown-menu { display: flex; flex-direction: column; }
+    .dropdown:hover .dropdown-menu {
+        display: none;
+    }
+    .dropdown.open .dropdown-menu {
+        display: flex !important;
+        flex-direction: column;
+    }
+    .dropdown-toggle i {
+        transition: transform 0.2s ease;
+    }
+    .dropdown.open .dropdown-toggle i {
+        transform: rotate(180deg);
+    }
+}
 
-    /* 2. Global Text & Alignment Fix */
+/* 2. Single-Column Stacking (Phones Only <= 768px) */
+@media (max-width: 768px) {
+    /* Global Text & Alignment */
     p, .text-block, .text-block p {
         text-align: left !important;
         text-align-last: left !important;
@@ -963,7 +979,7 @@ html, body {
         box-sizing: border-box;
     }
 
-    /* 3. Hero Banner */
+    /* Hero Banner */
     .hero-banner, .hero {
         min-height: 220px !important;
         height: auto !important;
@@ -974,7 +990,7 @@ html, body {
     }
     .hero-banner h1, .hero h1 { font-size: 1.85rem !important; }
 
-    /* 4. Homepage Layout (Stack Featured Story, Latest News & Bottom Cards) */
+    /* Homepage Layout */
     *:has(> .featured-story) {
         display: grid !important;
         grid-template-columns: 1fr !important;
@@ -984,11 +1000,12 @@ html, body {
         box-sizing: border-box;
     }
     .featured-story {
-        order: -1; /* Places big Welcome photo above Latest News */
+        order: -1;
         width: 100% !important;
         min-height: 320px !important;
     }
-    .story-list {
+    .story-list,
+    .bottom-card {
         width: 100% !important;
     }
     .bottom-grid {
@@ -999,17 +1016,20 @@ html, body {
         padding: 0 20px !important;
         box-sizing: border-box;
     }
-    .bottom-card {
-        width: 100% !important;
-    }
 
-    /* 5. ONV Mission/Vision & Polygon Containers */
-    .mission-vision, .mv-container, .split-container {
-        display: grid !important;
-        grid-template-columns: 1fr !important;
+    /* ONV Mission/Vision & Polygon Containers */
+    .split-section {
+        display: flex !important;
+        flex-direction: column !important;
         gap: 24px !important;
         padding: 0 20px !important;
         box-sizing: border-box;
+    }
+    .split-col { width: 100% !important; }
+    .split-divider {
+        width: 100% !important;
+        height: 1px !important;
+        margin: 8px 0 !important;
     }
     .polygon-container {
         flex-direction: column !important;
@@ -1023,7 +1043,7 @@ html, body {
         border-radius: 8px;
     }
 
-    /* 6. History Timeline */
+    /* History Timeline */
     .timeline-spine, .timeline-item::before, .timeline-item::after {
         display: none !important;
     }
@@ -1032,9 +1052,7 @@ html, body {
         margin-top: 0 !important;
         margin-bottom: 45px !important;
     }
-    .timeline-row + .timeline-row {
-        margin-top: 0 !important;
-    }
+    .timeline-row + .timeline-row { margin-top: 0 !important; }
     .timeline-item,
     .timeline-item.left,
     .timeline-item.right {
@@ -1043,9 +1061,7 @@ html, body {
         text-align: left !important;
     }
     .timeline-item h2,
-    .timeline-item p {
-        text-align: left !important;
-    }
+    .timeline-item p { text-align: left !important; }
     .timeline-item.left .timeline-img,
     .timeline-item.right .timeline-img {
         clip-path: none !important;
@@ -1054,10 +1070,8 @@ html, body {
         margin: 12px 0;
     }
 
-    /* 7. Modules Roadmap */
-    .roadmap-row, .roadmap-year-row {
-        grid-template-columns: 1fr !important;
-    }
+    /* Modules Roadmap */
+    .roadmap-row, .roadmap-year-row { grid-template-columns: 1fr !important; }
     .roadmap-content {
         flex-direction: column;
         gap: 12px;
@@ -1076,26 +1090,9 @@ html, body {
         box-sizing: border-box;
     }
 
-    /* 8. Events & Contact */
+    /* Events & Contact */
     .tm-slide { flex: 0 0 88%; height: 230px; }
     .cal-day { min-height: 55px; padding: 4px; font-size: 0.78rem; }
     .contact-info-section, .form-row { grid-template-columns: 1fr !important; }
     .contact-map iframe { height: 260px; }
-
-    /* ONV Mission & Vision: stack vertically on mobile */
-    .split-section {
-        display: flex !important;
-        flex-direction: column !important;
-        gap: 24px !important;
-        padding: 0 20px !important;
-        box-sizing: border-box;
-    }
-    .split-col {
-        width: 100% !important;
-    }
-    .split-divider {
-        width: 100% !important;
-        height: 1px !important;
-        margin: 8px 0 !important;
-    }
 }
