@@ -1380,14 +1380,24 @@ html, body {
 
     /* Hero Banner */
     .hero-banner, .hero {
+        display: flex !important;
+        flex-direction: column !important;
+        justify-content: center !important;
+        align-items: center !important;
+        width: 100% !important;
         min-height: 220px !important;
         height: auto !important;
         padding: 40px 20px !important;
+        box-sizing: border-box !important;
         background-size: cover !important;
         background-position: center !important;
-        text-align: center;
+        text-align: center !important;
     }
-    .hero-banner h1, .hero h1 { font-size: 1.85rem !important; }
+    .hero-banner h1, .hero h1 {
+        font-size: 1.85rem !important;
+        margin: 0 !important;
+        text-align: center !important;
+    }
 
     /* Homepage Layout */
     *:has(> .featured-story) {
