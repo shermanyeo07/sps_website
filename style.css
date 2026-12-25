@@ -296,12 +296,18 @@ body, html {
     display: grid;
     grid-template-columns: 1fr 1fr;
     position: relative;
-    margin-bottom: 50px;
+    margin-bottom: 0;
+    pointer-events: none; /* Prevents empty half from blocking text selection */
+}
+
+.timeline-row + .timeline-row {
+    margin-top: -60px; /* Adjust between -80px and -160px to taste */
 }
 
 .timeline-item {
     position: relative;
     z-index: 2;
+    pointer-events: auto;
 }
 .timeline-item p {
     text-wrap: pretty;
