@@ -1078,4 +1078,21 @@ html, body {
     .cal-day { min-height: 55px; padding: 4px; font-size: 0.78rem; }
     .contact-info-section, .form-row { grid-template-columns: 1fr !important; }
     .contact-map iframe { height: 260px; }
+
+    /* ONV Mission & Vision: stack vertically on mobile */
+    .split-section {
+        display: flex !important;
+        flex-direction: column !important;
+        gap: 24px !important;
+        padding: 0 20px !important;
+        box-sizing: border-box;
+    }
+    .split-col {
+        width: 100% !important;
+    }
+    .split-divider {
+        width: 100% !important;
+        height: 1px !important;
+        margin: 8px 0 !important;
+    }
 }
