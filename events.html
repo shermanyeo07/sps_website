@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPS | Events</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="images/logos/NUS_logo.jpg" alt="NUS Logo"><img src="images/logos/SPS-Logo.png" alt="SPS Logo">
+                </a>
+            </div>
+            <div class="nav-links">
+                <div class="dropdown">
+                    <span class="dropdown-toggle">About Us <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="onv.html">Overview & Vision</a>
+                        <a href="history.html">Our History</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <span class="dropdown-toggle">Admissions <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="whysps.html">Why Join SPS?</a>
+                        <a href="chs.html">Links with Common Curriculum</a>
+                        <a href="faq.html">FAQ</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <span class="dropdown-toggle">Current Students <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="modules.html">Modules & Academic Roadmap</a>
+                        <a href="events.html">Events</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <span class="dropdown-toggle">Alumni <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="mentors.html">Mentorship</a>
+                        <a href="network.html">Alumni Network</a>
+                    </div>
+                </div>
+
+                <div class="dropdown sps30-dropdown">
+                    <span class="dropdown-toggle">SPS30 <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="sps30-events.html">30th Anniversary Events</a>
+                        <a href="sps30-history.html">30 Years of SPS</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-links">
+            <div class="social-icons">
+                <a href="https://facebook.com/nussps/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com/sps_nus/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <a href="#">Sign In</a>
+            <a href="#" style="background: var(--sps-blue); padding: 8px 15px; color: #000; font-weight: bold;">Contact Us</a>
+        </div>
+    </nav>
+
+    <section class="hero-banner" style="background-image: url('images/homepage.JPG');">
+        <h1 style="color: #fff !important;">Events</h1>
+    </section>
+
+    <section class="tm-carousel-section">
+        <div class="tm-viewport">
+            <button class="tm-arrow prev" id="tmPrev"><i class="fas fa-chevron-left"></i></button>
+            <div class="tm-track" id="tmTrack">
+                <div class="tm-slide">
+                    <img src="images/logos/SPS-Logo.png" alt="Upcoming Event 1">
+                    <div class="tm-overlay">
+                        <h3>SPS Welcome Tea 2027</h3>
+                        <p>15 Jan 2027 · 6:00 PM · SPS Room, Block S16</p>
+                    </div>
+                </div>
+                <div class="tm-slide">
+                    <img src="images/logos/SPS-Logo.png" alt="Upcoming Event 2">
+                    <div class="tm-overlay">
+                        <h3>Interdisciplinary Research Symposium</h3>
+                        <p>28 Feb 2027 · 2:00 PM · LT27, Faculty of Science</p>
+                    </div>
+                </div>
+                <div class="tm-slide">
+                    <img src="images/logos/SPS-Logo.png" alt="Upcoming Event 3">
+                    <div class="tm-overlay">
+                        <h3>SPS30 Alumni Networking Night</h3>
+                        <p>20 Mar 2027 · 7:00 PM · NUS University Hall</p>
+                    </div>
+                </div>
+            </div>
+            <button class="tm-arrow next" id="tmNext"><i class="fas fa-chevron-right"></i></button>
+        </div>
+        <div class="tm-dots" id="tmDots"></div>
+    </section>
+
+    <!-- 1. Live Calendar -->
+    <section class="encyclopedia-section">
+        <h2 class="encyclopedia-header">Event Calendar</h2>
+    </section>
+
+    <section class="calendar-section">
+        <div class="calendar-box">
+            <div class="calendar-header">
+                <button class="cal-nav-btn" id="prevMonth"><i class="fas fa-chevron-left"></i></button>
+                <h3 id="calendarMonthYear"></h3>
+                <button class="cal-nav-btn" id="nextMonth"><i class="fas fa-chevron-right"></i></button>
+            </div>
+            <div class="calendar-weekdays">
+                <div>Sun</div><div>Mon</div><div>Tue</div><div>Wed</div><div>Thu</div><div>Fri</div><div>Sat</div>
+            </div>
+            <div class="calendar-days" id="calendarDays"></div>
+        </div>
+    </section>
+
+    <!-- 3. Past Events -->
+    <section class="encyclopedia-section">
+        <h2 class="encyclopedia-header">Past Events</h2>
+    </section>
+
+    <section class="past-events-section">
+        <div class="past-events-grid">
+            <article class="past-event-card">
+                <div class="past-event-cover">
+                    <img src="images/logos/SPS-Logo.png" alt="Past Event 1">
+                </div>
+                <div class="past-event-body">
+                    <div class="past-event-date">October 2026</div>
+                    <h3>SPS Research Congress</h3>
+                    <p>Year 2 students presented their SP3172 Integrated Science Project posters to faculty, mentors, and peers.</p>
+                </div>
+            </article>
+
+            <article class="past-event-card">
+                <div class="past-event-cover">
+                    <img src="images/logos/SPS-Logo.png" alt="Past Event 2">
+                </div>
+                <div class="past-event-body">
+                    <div class="past-event-date">August 2026</div>
+                    <h3>SPS Orientation Camp</h3>
+                    <p>Incoming freshmen bonded with Junior Mentors through hands-on science challenges and lab tours.</p>
+                </div>
+            </article>
+
+            <article class="past-event-card">
+                <div class="past-event-cover">
+                    <img src="images/logos/SPS-Logo.png" alt="Past Event 3">
+                </div>
+                <div class="past-event-body">
+                    <div class="past-event-date">April 2026</div>
+                    <h3>Science Communication Workshop</h3>
+                    <p>An interactive evening exploring how to pitch complex interdisciplinary research to general audiences.</p>
+                </div>
+            </article>
+        </div>
+    </section>
+
+    <script>
+        // --- 1. Live Calendar ---
+        // Add your events here (Format: "YYYY-MM-DD": "Event Name")
+        const calendarEvents = {
+            "2027-01-15": "SPS Welcome Tea",
+            "2027-02-28": "Research Symposium",
+            "2027-03-20": "SPS30 Networking"
+        };
+
+        let currentDate = new Date();
+
+        function renderCalendar() {
+            const year = currentDate.getFullYear();
+            const month = currentDate.getMonth();
+            const monthNames = ["January","February","March","April","May","June","July","August","September","October","November","December"];
+
+            document.getElementById("calendarMonthYear").textContent = `${monthNames[month]} ${year}`;
+
+            const firstDay = new Date(year, month, 1).getDay();
+            const daysInMonth = new Date(year, month + 1, 0).getDate();
+            const today = new Date();
+            const container = document.getElementById("calendarDays");
+            container.innerHTML = "";
+
+            for (let i = 0; i < firstDay; i++) {
+                container.innerHTML += `<div class="cal-day"></div>`;
+            }
+
+            for (let d = 1; d <= daysInMonth; d++) {
+                const dateKey = `${year}-${String(month + 1).padStart(2, '0')}-${String(d).padStart(2, '0')}`;
+                const isToday = d === today.getDate() && month === today.getMonth() && year === today.getFullYear();
+                const eventTitle = calendarEvents[dateKey];
+
+                container.innerHTML += `
+                    <div class="cal-day ${isToday ? 'today' : ''}">
+                        <span>${d}</span>
+                        ${eventTitle ? `<div class="cal-event-pill" title="${eventTitle}">${eventTitle}</div>` : ''}
+                    </div>
+                `;
+            }
+        }
+
+        document.getElementById("prevMonth").addEventListener("click", () => {
+            currentDate.setMonth(currentDate.getMonth() - 1);
+            renderCalendar();
+        });
+        document.getElementById("nextMonth").addEventListener("click", () => {
+            currentDate.setMonth(currentDate.getMonth() + 1);
+            renderCalendar();
+        });
+        renderCalendar();
+
+        // --- 2. Ticketmaster-Style Carousel ---
+        const track = document.getElementById("tmTrack");
+        const slides = Array.from(track.children);
+        const dotsContainer = document.getElementById("tmDots");
+        let activeIndex = 1; // Start on middle slide
+
+        slides.forEach((_, idx) => {
+            const dot = document.createElement("button");
+            dot.classList.add("tm-dot");
+            dot.addEventListener("click", () => goToSlide(idx));
+            dotsContainer.appendChild(dot);
+        });
+
+        const dots = Array.from(dotsContainer.children);
+
+        function goToSlide(index) {
+            activeIndex = (index + slides.length) % slides.length;
+            slides.forEach((s, i) => s.classList.toggle("active", i === activeIndex));
+            dots.forEach((d, i) => d.classList.toggle("active", i === activeIndex));
+
+            const slideWidth = slides[0].offsetWidth + 24; // width + 12px margin each side
+            const viewportCenter = track.parentElement.offsetWidth / 2;
+            const offset = viewportCenter - (activeIndex * slideWidth + slideWidth / 2);
+            track.style.transform = `translateX(${offset}px)`;
+        }
+
+        let autoRotate = setInterval(() => goToSlide(activeIndex + 1), 4000);
+
+        function resetTimer() {
+            clearInterval(autoRotate);
+            autoRotate = setInterval(() => goToSlide(activeIndex + 1), 4000);
+        }
+
+        // Pause on hover
+        const viewport = document.querySelector(".tm-viewport");
+        viewport.addEventListener("mouseenter", () => clearInterval(autoRotate));
+        viewport.addEventListener("mouseleave", resetTimer);
+
+        document.getElementById("tmPrev").addEventListener("click", () => goToSlide(activeIndex - 1));
+        document.getElementById("tmNext").addEventListener("click", () => goToSlide(activeIndex + 1));
+        window.addEventListener("resize", () => goToSlide(activeIndex));
+        goToSlide(activeIndex);
+    </script>
+
+</body>
+</html>
