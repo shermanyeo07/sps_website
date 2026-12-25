@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPS | Contact Us</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="images/logos/NUS_logo.jpg" alt="NUS Logo"><img src="images/logos/SPS-Logo.png" alt="SPS Logo">
+                </a>
+            </div>
+            <div class="nav-links">
+                <div class="dropdown">
+                    <span class="dropdown-toggle">About Us <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="onv.html">Overview & Vision</a>
+                        <a href="history.html">Our History</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <span class="dropdown-toggle">Admissions <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="whysps.html">Why Join SPS?</a>
+                        <a href="chs.html">Links with Common Curriculum</a>
+                        <a href="faq.html">FAQ</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <span class="dropdown-toggle">Current Students <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="modules.html">Modules & Academic Roadmap</a>
+                        <a href="events.html">Events</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <span class="dropdown-toggle">Alumni <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="mentors.html">Mentorship</a>
+                        <a href="network.html">Alumni Network</a>
+                    </div>
+                </div>
+
+                <div class="dropdown sps30-dropdown">
+                    <span class="dropdown-toggle">SPS30 <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="sps30-events.html">30th Anniversary Events</a>
+                        <a href="sps30-history.html">30 Years of SPS</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-links">
+            <div class="social-icons">
+                <a href="https://facebook.com/nussps/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com/sps_nus/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <a href="#">Sign In</a>
+            <a href="contact.html" style="background: var(--sps-blue); padding: 8px 15px; color: #000; font-weight: bold;">Contact Us</a>
+        </div>
+    </nav>
+
+    <section class="hero-banner" style="background-image: url('images/homepage.JPG');">
+        <h1 style="color: #fff !important;">Contact Us</h1>
+    </section>
+
+    <!-- 1. Locations & Google Map -->
+    <section class="contact-info-section">
+        <div class="contact-info-text">
+            <h2 style="font-size: 2rem; margin: 0 0 20px 0; color: var(--sps-blue);">Find Us</h2>
+            <p><strong>SPS Room:</strong> [Insert SPS Room Location]</p>
+            <p><strong>Wet Lab:</strong> [Insert Wet Lab Location]</p>
+            <p><strong>Dry Lab:</strong> [Insert Dry Lab Location]</p>
+            <p><strong>Contact Number:</strong> [Insert Phone Number]</p>
+            <p><strong>Email:</strong> <a href="mailto:sps@nus.edu.sg" style="color: var(--sps-blue);">[Insert Email Address]</a></p>   
+        </div>
+        <div class="contact-map">
+            <!-- In Google Maps: Search location -> Share -> Embed a map -> copy the src URL below -->
+            <iframe
+                src="https://maps.google.com/maps?q=1.296933,103.780282&z=17&output=embed"
+                allowfullscreen=""
+                loading="lazy"
+                referrerpolicy="no-referrer-when-downgrade">
+            </iframe>
+        </div>
+    </section>
+
+    <section class="encyclopedia-section">
+        <h2 class="encyclopedia-header">Send Us a Message!</h2>
+    </section>
+
+    <section class="contact-form-section">
+        <form class="contact-form" action="https://formspree.io/f/YOUR_FORM_ID" method="POST">
+            <div class="form-row">
+                <div class="form-group">
+                    <label for="name">Name</label>
+                    <input type="text" id="name" name="name" placeholder="Your full name" required>
+                </div>
+                <div class="form-group">
+                    <label for="email">Email</label>
+                    <input type="email" id="email" name="email" placeholder="you@example.com" required>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label for="topic">Topic</label>
+                <select id="topic" name="topic">
+                    <option value="General Enquiry">General Enquiry</option>
+                    <option value="Admissions">Admissions</option>
+                    <option value="Current Students">Current Students</option>
+                    <option value="Alumni / SPS30">Alumni / SPS30</option>
+                </select>
+            </div>
+
+            <div class="form-group">
+                <label for="message">Message</label>
+                <textarea id="message" name="message" rows="6" placeholder="Write your message here..." required></textarea>
+            </div>
+
+            <button type="submit" class="form-submit-btn">Send Message</button>
+        </form>
+    </section>
+
+</body>
+</html>
