@@ -905,7 +905,7 @@ html, body {
 .hamburger { display: none; }
 
 @media (max-width: 768px) {
-    /* Compact Mobile Navbar + Hamburger */
+    /* 1. Compact Mobile Navbar */
     .navbar {
         flex-direction: row;
         flex-wrap: wrap;
@@ -944,51 +944,111 @@ html, body {
     }
     .dropdown.open .dropdown-menu { display: flex; flex-direction: column; }
 
-    /* Hero Banner */
-    .hero-banner {
-        height: 200px;
-        padding: 0 20px;
-        text-align: center;
+    /* 2. Global Text & Alignment Fix */
+    p, .text-block, .text-block p {
+        text-align: left !important;
+        hyphens: none;
+        line-height: 1.65;
     }
-    .hero-banner h1 { font-size: 1.85rem !important; }
-
-    /* Fix Edge-to-Edge Text & Stacked Polygons */
-    .polygon-container,
     .text-block,
     .encyclopedia-section,
+    .polygon-container,
     .contact-info-section,
     .contact-form-section {
         padding-left: 20px !important;
         padding-right: 20px !important;
         box-sizing: border-box;
     }
+
+    /* 3. Hero Banner & Homepage Photo */
+    .hero-banner, .hero {
+        min-height: 240px !important;
+        height: auto !important;
+        padding: 40px 20px !important;
+        background-size: cover !important;
+        background-position: center !important;
+        text-align: center;
+    }
+    .hero-banner h1, .hero h1 { font-size: 1.85rem !important; }
+
+    /* 4. Homepage Cards & ONV Mission/Vision (Stack into 1 column) */
+    .card-grid, .cards-grid, .features-grid,
+    .mission-vision, .mv-container, .split-container {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+        padding: 0 20px !important;
+    }
+
+    /* 5. Polygon Containers */
     .polygon-container {
         flex-direction: column !important;
         gap: 20px !important;
         margin: 40px auto !important;
     }
-    .polygon-img,
-    .polygon-img.slant-right {
+    .polygon-img, .polygon-img.slant-right {
         width: 100% !important;
-        height: 240px !important;
+        height: 230px !important;
         clip-path: none !important;
         border-radius: 8px;
     }
-    p { text-align: left !important; }
 
-    /* History, Modules, Events, Contact */
-    .timeline-spine, .timeline-item::before, .timeline-item::after,
-    .roadmap-branch-col::before, .roadmap-branch-col::after { display: none; }
-    .timeline-row, .roadmap-row, .roadmap-year-row,
-    .contact-info-section, .form-row {
+    /* 6. History Timeline (Force Left Align + Proper Spacing) */
+    .timeline-spine, .timeline-item::before, .timeline-item::after {
+        display: none !important;
+    }
+    .timeline-row {
         grid-template-columns: 1fr !important;
         margin-top: 0 !important;
+        margin-bottom: 45px !important;
     }
-    .timeline-item.left, .timeline-item.right { grid-column: 1; padding: 0 20px; }
-    .timeline-item.left .timeline-img, .timeline-item.right .timeline-img {
-        clip-path: none !important; border-radius: 8px; height: 200px;
+    .timeline-row + .timeline-row {
+        margin-top: 0 !important;
     }
+    .timeline-item,
+    .timeline-item.left,
+    .timeline-item.right {
+        grid-column: 1 !important;
+        padding: 0 20px !important;
+        text-align: left !important;
+    }
+    .timeline-item h2,
+    .timeline-item p {
+        text-align: left !important;
+    }
+    .timeline-item.left .timeline-img,
+    .timeline-item.right .timeline-img {
+        clip-path: none !important;
+        border-radius: 8px;
+        height: 200px;
+        margin: 12px 0;
+    }
+
+    /* 7. Modules Roadmap (Align Icon, Text & Button on One Clean Edge) */
+    .roadmap-row, .roadmap-year-row {
+        grid-template-columns: 1fr !important;
+    }
+    .roadmap-content {
+        flex-direction: column;
+        gap: 12px;
+        padding: 20px 0 12px 0;
+    }
+    .roadmap-branch-col {
+        justify-content: flex-start;
+        padding: 0 0 32px 0;
+    }
+    .roadmap-branch-col::before, .roadmap-branch-col::after {
+        display: none !important;
+    }
+    .module-btn {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    /* 8. Events & Contact */
     .tm-slide { flex: 0 0 88%; height: 230px; }
     .cal-day { min-height: 55px; padding: 4px; font-size: 0.78rem; }
+    .contact-info-section, .form-row { grid-template-columns: 1fr !important; }
     .contact-map iframe { height: 260px; }
 }
