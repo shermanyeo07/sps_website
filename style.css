@@ -3,7 +3,6 @@
     --sps-gold: #B8860B; 
     --bg-white: #FFFFFF;
     --text-dark: #1a1a1a;
-    --text-muted: #555555;
     --nav-bg: #FFFFFF; 
 }
 
@@ -47,7 +46,7 @@ body, html {
 .story-item { display: flex; gap: 15px; align-items: flex-start; }
 .story-thumb { width: 100px; height: 100px; background-color: #ddd; flex-shrink: 0; object-fit: cover; }
 .story-info { display: flex; flex-direction: column; }
-.story-category { font-size: 0.75rem; font-weight: bold; text-transform: uppercase; color: var(--text-muted); letter-spacing: 1px; margin-bottom: 5px; }
+.story-category { font-size: 0.75rem; font-weight: bold; text-transform: uppercase; color: var(--text-dark); letter-spacing: 1px; margin-bottom: 5px; }
 .story-title { font-size: 1rem; font-weight: bold; line-height: 1.4; margin: 0; cursor: pointer; }
 .story-title:hover { color: var(--sps-blue); }
 .featured-story { position: relative; width: 100%; height: 600px; background-color: #eee; background-size: cover; background-position: center; display: flex; align-items: flex-end; }
@@ -71,7 +70,7 @@ body, html {
 
 /* Mentor Encyclopedia */
 .encyclopedia-section { max-width: 1300px; margin: 60px auto; padding: 0 20px; }
-.encyclopedia-header { text-align: center; font-size: 2.5rem; margin-bottom: 20px; color: var(--text-dark); font-weight: bold; }
+.encyclopedia-header { text-align: center; font-size: 2rem; margin-bottom: 20px; color: var(--text-dark); font-weight: bold; }
 .filters { display: flex; justify-content: center; gap: 15px; margin-bottom: 40px; flex-wrap: wrap; }
 .filter-btn { padding: 10px 20px; border: 2px solid var(--sps-blue); background: transparent; cursor: pointer; font-weight: bold; text-transform: uppercase; transition: 0.3s; color: var(--text-dark); }
 .filter-btn:hover, .filter-btn.active { background: var(--sps-blue); color: #fff; }
@@ -206,7 +205,7 @@ body, html {
 .split-col p {
     font-size: 1.05rem;
     line-height: 1.6;
-    color: var(--text-muted);
+    color: var(--text-dark);
     margin: 0;
 }
 
@@ -237,7 +236,7 @@ body, html {
 .text-block p {
     font-size: 1.1rem;
     line-height: 1.6;
-    color: var(--text-muted);
+    color: var(--text-dark);
     text-align: justify;
     text-align-last: center;
 }
@@ -365,7 +364,7 @@ body, html {
 .timeline-item p {
     font-size: 1rem;
     line-height: 1.6;
-    color: var(--text-muted);
+    color: var(--text-dark);
     margin: 0;
 }
 .timeline-item.right h2,
@@ -391,4 +390,173 @@ body, html {
 }
 .timeline-item.right .timeline-img {
     clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+}
+
+/* Modules Summary Table */
+.modules-table-wrap {
+    max-width: 1200px;
+    margin: 40px auto 60px;
+    padding: 0 20px;
+    overflow-x: auto;
+}
+.modules-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.98rem;
+}
+.modules-table th {
+    background-color: var(--sps-blue);
+    color: #ffffff;
+    text-align: left;
+    padding: 14px 16px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    font-size: 0.88rem;
+}
+.modules-table td {
+    padding: 14px 16px;
+    border-bottom: 1px solid #e0e6ec;
+    color: var(--text-dark);
+    vertical-align: top;
+}
+.modules-table tr:nth-child(even) td {
+    background-color: #f8fafc;
+}
+
+/* Split Modules Roadmap (70% Left Content / 30% Right Spine) */
+.roadmap-section {
+    max-width: 1200px;
+    margin: 40px auto 100px;
+    padding: 0 20px;
+}
+
+.roadmap-row,
+.roadmap-year-row {
+    display: grid;
+    grid-template-columns: 7fr 3fr;
+    align-items: stretch;
+}
+
+/* Left Column: Icon + Description */
+.roadmap-content {
+    display: flex;
+    align-items: flex-start;
+    gap: 22px;
+    padding: 28px 40px 28px 0;
+}
+.module-icon {
+    flex-shrink: 0;
+    width: 68px;
+    height: 68px;
+    border-radius: 50%;
+    border: 3px solid var(--sps-blue);
+    background-color: #ffffff;
+    color: var(--sps-blue);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+    position: relative;
+}
+.module-icon .space-star {
+    font-size: 0.65rem;
+    position: absolute;
+    top: 16px;
+    right: 15px;
+}
+.roadmap-text h3 {
+    margin: 0 0 8px 0;
+    font-size: 1.35rem;
+    color: var(--sps-blue) !important;
+}
+.roadmap-text p {
+    margin: 0;
+    font-size: 1rem;
+    line-height: 1.6;
+    color: var(--text-dark);
+    text-align: justify;
+}
+
+/* Right Column: Vertical Spine + Branches */
+.roadmap-branch-col {
+    position: relative;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    padding-right: 85px;
+}
+
+/* Continuous Vertical Spine (right: 40px) */
+.roadmap-branch-col::after {
+    content: '';
+    position: absolute;
+    right: 40px;
+    top: 0;
+    bottom: 0;
+    width: 3px;
+    background-color: var(--sps-blue);
+    z-index: 1;
+}
+.roadmap-year-row:first-child .roadmap-branch-col::after {
+    top: 50%;
+}
+.roadmap-row:last-child .roadmap-branch-col::after {
+    bottom: 50%;
+}
+
+/* Curved Branch Connecting Spine to Button */
+.roadmap-row .roadmap-branch-col::before {
+    content: '';
+    position: absolute;
+    right: 40px;
+    top: 50%;
+    width: 45px;
+    height: 26px;
+    transform: translateY(-100%);
+    border-right: 3px solid var(--sps-blue);
+    border-bottom: 3px solid var(--sps-blue);
+    border-bottom-right-radius: 18px;
+    z-index: 1;
+}
+
+/* Year Badge on Spine */
+.roadmap-year-row .roadmap-branch-col {
+    padding: 20px 3.5px 20px 0;
+}
+.year-node {
+    width: 76px;
+    height: 76px;
+    border-radius: 50%;
+    background-color: var(--sps-blue);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    position: relative;
+    z-index: 2;
+}
+
+/* Clickable Module Branch Button */
+.module-btn {
+    display: inline-block;
+    padding: 10px 20px;
+    background-color: #ffffff;
+    color: var(--sps-blue);
+    border: 2px solid var(--sps-blue);
+    border-radius: 6px;
+    font-weight: 700;
+    font-size: 0.95rem;
+    text-decoration: none;
+    transition: background-color 0.2s ease, color 0.2s ease;
+    position: relative;
+    z-index: 2;
+    white-space: nowrap;
+}
+.module-btn:hover {
+    background-color: var(--sps-blue);
+    color: #ffffff;
 }
