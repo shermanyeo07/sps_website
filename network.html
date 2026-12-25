@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>SPS | Alumni Network</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
+</head>
+<body>
+
+    <nav class="navbar">
+        <div class="nav-left">
+            <div class="logo-container">
+                <a href="index.html">
+                    <img src="images/logos/NUS_logo.jpg" alt="NUS Logo"><img src="images/logos/SPS-Logo.png" alt="SPS Logo">
+                </a>
+            </div>
+            <div class="nav-links">
+                <div class="dropdown">
+                    <span class="dropdown-toggle">About Us <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="onv.html">Overview & Vision</a>
+                        <a href="history.html">Our History</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <span class="dropdown-toggle">Admissions <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="whysps.html">Why Join SPS?</a>
+                        <a href="chs.html">Links with Common Curriculum</a>
+                        <a href="faq.html">FAQ</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <span class="dropdown-toggle">Current Students <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="modules.html">Modules & Academic Roadmap</a>
+                        <a href="events.html">Events</a>
+                    </div>
+                </div>
+
+                <div class="dropdown">
+                    <span class="dropdown-toggle">Alumni <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="mentors.html">Mentorship</a>
+                        <a href="network.html">Alumni Network</a>
+                    </div>
+                </div>
+
+                <div class="dropdown sps30-dropdown">
+                    <span class="dropdown-toggle">SPS30 <i class="fas fa-chevron-down"></i></span>
+                    <div class="dropdown-menu">
+                        <a href="sps30-events.html">30th Anniversary Events</a>
+                        <a href="sps30-history.html">30 Years of SPS</a>
+                    </div>
+                </div>
+            </div>
+        </div>
+        <div class="nav-links">
+            <div class="social-icons">
+                <a href="https://facebook.com/nussps/" target="_blank" aria-label="Facebook"><i class="fab fa-facebook-f"></i></a>
+                <a href="https://instagram.com/sps_nus/" target="_blank" aria-label="Instagram"><i class="fab fa-instagram"></i></a>
+            </div>
+            <a href="#">Sign In</a>
+            <a href="contact.html" style="background: var(--sps-blue); padding: 8px 15px; color: #000; font-weight: bold;">Contact Us</a>
+        </div>
+    </nav>
+
+    <section class="hero-banner" style="background-image: url('images/alumni.JPG');">
+        <h1 style="color: #fff !important;">Alumni Network</h1>
+    </section>
+
+    <!-- 1. Encyclopedia Header -->
+    <section class="encyclopedia-section">
+        <h2 class="encyclopedia-header">Our Alumni Network</h2>
+    </section>
+
+    <!-- 2. Intro Paragraph -->
+    <section class="text-block">
+        <p>
+            Over the past three decades, SPS graduates have gone on to lead breakthroughs across academia, deep tech, healthcare, and industry worldwide. Explore our interactive network below—click any discipline to zoom in and connect with alumni specialising in your area of interest.
+        </p>
+    </section>
+
+    <!-- 3. Interactive Mindmap -->
+    <section class="mindmap-wrapper">
+        <div class="mindmap-stage" id="mindmapStage">
+            <button class="mindmap-back" id="mindmapBack"><i class="fas fa-arrow-left"></i> Back to Disciplines</button>
+            <svg class="mindmap-lines" id="mindmapLines"></svg>
+            <p class="mindmap-hint" id="mindmapHint">Click a discipline to zoom in</p>
+        </div>
+    </section>
+
+    <!-- 4. Featured Alumni Stories -->
+    <section class="alumni-stories-section">
+        <h2 class="encyclopedia-header">Featured Alumni Stories</h2>
+        <div class="alumni-stories-grid">
+            <a href="#" class="alumni-story-card">
+                <img src="images/logos/SPS-Logo.png" alt="Alumni Homecoming">
+                <div class="alumni-story-body">
+                    <span class="alumni-story-tag">Community</span>
+                    <h3>SPS Alumni Homecoming &amp; Networking Night</h3>
+                    <p>Graduates across cohorts returned to Block S16 to reconnect, share career journeys, and mingle with current undergraduates.</p>
+                </div>
+            </a>
+
+            <a href="#" class="alumni-story-card">
+                <img src="images/logos/SPS-Logo.png" alt="Fireside Chat">
+                <div class="alumni-story-body">
+                    <span class="alumni-story-tag">Fireside Chat</span>
+                    <h3>From SPS Labs to Deep Tech &amp; AI Research</h3>
+                    <p>Alumni working in machine learning and computational science discuss how interdisciplinary training shaped their careers.</p>
+                </div>
+            </a>
+
+            <a href="#" class="alumni-story-card">
+                <img src="images/logos/SPS-Logo.png" alt="Alumni Spotlight">
+                <div class="alumni-story-body">
+                    <span class="alumni-story-tag">Spotlight</span>
+                    <h3>30 Years of Mentorship: Giving Back to SPS</h3>
+                    <p>How senior alumni continue to guide SP3172 research teams and open doors to global graduate programmes.</p>
+                </div>
+            </a>
+        </div>
+    </section>
+
+    <script>
+        // Edit or add alumni here
+        const alumniData = {
+            "Physics": [
+                { name: "Dr. Alex Tan", field: "Quantum Optics", email: "alex.tan@example.com", img: "images/logos/SPS-Logo.png" },
+                { name: "Rachel Lim", field: "Astrophysics & Cosmology", email: "rachel.lim@example.com", img: "images/logos/SPS-Logo.png" },
+                { name: "Marcus Ong", field: "Condensed Matter Physics", email: "marcus.ong@example.com", img: "images/logos/SPS-Logo.png" },
+                { name: "Chloe Ng", field: "Photonics & Lasers", email: "chloe.ng@example.com", img: "images/logos/SPS-Logo.png" }
+            ],
+            "Chemistry": [
+                { name: "Dr. Daniel Koh", field: "Catalysis & Green Chemistry", email: "daniel.koh@example.com", img: "images/logos/SPS-Logo.png" },
+                { name: "Priya Nair", field: "Medicinal Chemistry", email: "priya.nair@example.com", img: "images/logos/SPS-Logo.png" },
+                { name: "Wei Jie Goh", field: "Materials Science", email: "weijie.goh@example.com", img: "images/logos/SPS-Logo.png" }
+            ],
+            "Life Science": [
+                { name: "Dr. Sarah Teo", field: "Computational Biology", email: "sarah.teo@example.com", img: "images/logos/SPS-Logo.png" },
+                { name: "Kenneth Chua", field: "Neuroscience", email: "kenneth.chua@example.com", img: "images/logos/SPS-Logo.png" },
+                { name: "Aisyah Rahman", field: "Synthetic Biology", email: "aisyah.r@example.com", img: "images/logos/SPS-Logo.png" },
+                { name: "Ryan Lee", field: "Marine Ecology", email: "ryan.lee@example.com", img: "images/logos/SPS-Logo.png" }
+            ],
+            "Machine Learning & AI": [
+                { name: "Jia En Wong", field: "Computer Vision", email: "jiaen.wong@example.com", img: "images/logos/SPS-Logo.png" },
+                { name: "Ethan Sim", field: "Large Language Models", email: "ethan.sim@example.com", img: "images/logos/SPS-Logo.png" },
+                { name: "Melissa Tan", field: "AI for Scientific Discovery", email: "melissa.tan@example.com", img: "images/logos/SPS-Logo.png" }
+            ]
+        };
+
+        const stage = document.getElementById("mindmapStage");
+        const linesSvg = document.getElementById("mindmapLines");
+        const backBtn = document.getElementById("mindmapBack");
+        const hint = document.getElementById("mindmapHint");
+
+        function clearNodes() {
+            stage.querySelectorAll(".mm-center, .mm-discipline, .mm-alumni").forEach(el => el.remove());
+            linesSvg.innerHTML = "";
+        }
+
+        function drawLine(xPercent, yPercent) {
+            const line = document.createElementNS("http://www.w3.org/2000/svg", "line");
+            line.setAttribute("x1", "50%");
+            line.setAttribute("y1", "50%");
+            line.setAttribute("x2", `${xPercent}%`);
+            line.setAttribute("y2", `${yPercent}%`);
+            linesSvg.appendChild(line);
+        }
+
+        function transitionRender(renderFn) {
+            stage.classList.add("zooming");
+            setTimeout(() => {
+                renderFn();
+                stage.classList.remove("zooming");
+            }, 220);
+        }
+
+        function renderRoot() {
+            clearNodes();
+            backBtn.style.display = "none";
+            hint.textContent = "Click a discipline to zoom in";
+
+            const center = document.createElement("div");
+            center.className = "mm-center";
+            center.innerHTML = '<img src="images/logos/SPS-Logo.png" alt="SPS Logo">';
+            stage.appendChild(center);
+
+            const disciplines = Object.keys(alumniData);
+            const rx = 31; // horizontal radius (%)
+            const ry = 32; // vertical radius (%)
+
+            disciplines.forEach((disc, i) => {
+                const angle = (i / disciplines.length) * Math.PI * 2 - Math.PI / 4;
+                const x = 50 + rx * Math.cos(angle);
+                const y = 50 + ry * Math.sin(angle);
+
+                drawLine(x, y);
+
+                const node = document.createElement("div");
+                node.className = "mm-discipline";
+                node.style.left = `${x}%`;
+                node.style.top = `${y}%`;
+                node.textContent = disc;
+                node.addEventListener("click", () => transitionRender(() => renderDiscipline(disc)));
+                stage.appendChild(node);
+            });
+        }
+
+        function renderDiscipline(disc) {
+            clearNodes();
+            backBtn.style.display = "inline-block";
+            hint.textContent = "Hover (or tap) an alumni portrait for details";
+
+            const center = document.createElement("div");
+            center.className = "mm-center";
+            center.textContent = disc;
+            stage.appendChild(center);
+
+            const list = alumniData[disc] || [];
+            const rx = 33;
+            const ry = 33;
+
+            list.forEach((alum, i) => {
+                const angle = (i / list.length) * Math.PI * 2 - Math.PI / 2;
+                const x = 50 + rx * Math.cos(angle);
+                const y = 50 + ry * Math.sin(angle);
+
+                drawLine(x, y);
+
+                const node = document.createElement("div");
+                node.className = "mm-alumni";
+                node.style.left = `${x}%`;
+                node.style.top = `${y}%`;
+                node.innerHTML = `
+                    <img src="${alum.img}" alt="${alum.name}">
+                    <div class="mm-tooltip">
+                        <h4>${alum.name}</h4>
+                        <p>${alum.field}</p>
+                        <a href="mailto:${alum.email}">${alum.email}</a>
+                    </div>
+                `;
+                // Support tap-to-toggle tooltip on touch devices
+                node.addEventListener("click", (e) => {
+                    if (e.target.tagName === "A") return;
+                    const wasActive = node.classList.contains("active");
+                    stage.querySelectorAll(".mm-alumni").forEach(n => n.classList.remove("active"));
+                    if (!wasActive) node.classList.add("active");
+                });
+                stage.appendChild(node);
+            });
+        }
+
+        backBtn.addEventListener("click", () => transitionRender(renderRoot));
+        renderRoot();
+    </script>
+    <script src="nav.js"></script>
+</body>
+</html>

@@ -1044,6 +1044,257 @@ body, html {
     font-weight: 600;
 }
 
+.mindmap-wrapper {
+    max-width: 1100px;
+    margin: 20px auto 90px;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+.mindmap-stage {
+    position: relative;
+    width: 100%;
+    height: 580px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 12px;
+    overflow: visible;
+    transition: transform 0.35s ease, opacity 0.25s ease;
+}
+.mindmap-stage.zooming {
+    transform: scale(1.06);
+    opacity: 0;
+}
+.mindmap-lines {
+    position: absolute;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    pointer-events: none;
+}
+.mindmap-lines line {
+    stroke: var(--sps-blue);
+    stroke-width: 2.5;
+    stroke-dasharray: 5 4;
+    opacity: 0.7;
+}
+.mindmap-back {
+    position: absolute;
+    top: 18px;
+    left: 18px;
+    z-index: 20;
+    background: #ffffff;
+    border: 2px solid var(--sps-blue);
+    color: var(--text-dark);
+    font-weight: 700;
+    font-size: 0.9rem;
+    padding: 8px 16px;
+    border-radius: 999px;
+    cursor: pointer;
+    display: none;
+    transition: background 0.2s ease, color 0.2s ease;
+}
+.mindmap-back:hover {
+    background: var(--sps-blue);
+    color: #ffffff;
+}
+.mindmap-hint {
+    position: absolute;
+    bottom: 14px;
+    left: 50%;
+    transform: translateX(-50%);
+    font-size: 0.85rem;
+    color: #64748b;
+    margin: 0;
+    pointer-events: none;
+}
+
+/* Center Node */
+.mm-center {
+    position: absolute;
+    top: 50%;
+    left: 50%;
+    transform: translate(-50%, -50%);
+    width: 145px;
+    height: 145px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 4px solid var(--sps-blue);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.08);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 14px;
+    box-sizing: border-box;
+    z-index: 5;
+    font-weight: 700;
+    color: var(--text-dark);
+    font-size: 1.05rem;
+}
+.mm-center:has(img) {
+    padding: 4px;
+    overflow: hidden;
+}
+.mm-center img {
+    width: 100%;
+    height: 100%;
+    object-fit: contain;
+    transform: scale(1.08); /* trims any built-in transparent margin in the PNG */
+}
+
+/* Discipline Nodes */
+.mm-discipline {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 135px;
+    height: 135px;
+    border-radius: 50%;
+    background: var(--sps-blue);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 0.98rem;
+    text-align: center;
+    padding: 12px;
+    box-sizing: border-box;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    cursor: pointer;
+    z-index: 6;
+    box-shadow: 0 6px 18px rgba(0, 0, 0, 0.1);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.mm-discipline:hover {
+    transform: translate(-50%, -50%) scale(1.1);
+    box-shadow: 0 10px 26px rgba(0, 0, 0, 0.16);
+}
+
+/* Alumni Portrait Nodes + Hover Card */
+.mm-alumni {
+    position: absolute;
+    transform: translate(-50%, -50%);
+    width: 105px;
+    height: 105px;
+    border-radius: 50%;
+    background: #ffffff;
+    border: 3px solid var(--sps-blue);
+    box-shadow: 0 6px 16px rgba(0, 0, 0, 0.1);
+    cursor: pointer;
+    z-index: 6;
+    transition: transform 0.25s ease;
+}
+.mm-alumni:hover {
+    transform: translate(-50%, -50%) scale(1.08);
+    z-index: 30;
+}
+.mm-alumni img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    border-radius: 50%;
+    display: block;
+}
+.mm-tooltip {
+    position: absolute;
+    left: 50%;
+    bottom: calc(100% + 12px);
+    transform: translateX(-50%);
+    width: 220px;
+    background: #1e293b;
+    color: #ffffff;
+    padding: 12px 14px;
+    border-radius: 8px;
+    text-align: center;
+    opacity: 0;
+    visibility: hidden;
+    pointer-events: none;
+    transition: opacity 0.2s ease, transform 0.2s ease;
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.2);
+}
+.mm-alumni:hover .mm-tooltip,
+.mm-alumni.active .mm-tooltip {
+    opacity: 1;
+    visibility: visible;
+    pointer-events: auto;
+}
+.mm-tooltip h4 {
+    margin: 0 0 4px 0;
+    font-size: 0.98rem;
+    color: #ffffff;
+}
+.mm-tooltip p {
+    margin: 0 0 6px 0;
+    font-size: 0.82rem;
+    color: #cbd5e1;
+    text-align: center !important;
+    text-align-last: center !important;
+}
+.mm-tooltip a {
+    font-size: 0.8rem;
+    color: var(--sps-blue);
+    text-decoration: underline;
+    word-break: break-all;
+}
+
+/* Featured Alumni Stories */
+.alumni-stories-section {
+    max-width: 1100px;
+    margin: 0 auto 90px;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+.alumni-stories-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 28px;
+    margin-top: 28px;
+}
+.alumni-story-card {
+    display: flex;
+    flex-direction: column;
+    background: #ffffff;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    overflow: hidden;
+    text-decoration: none;
+    color: var(--text-dark);
+    transition: transform 0.25s ease, box-shadow 0.25s ease;
+}
+.alumni-story-card:hover {
+    transform: translateY(-4px);
+    box-shadow: 0 10px 24px rgba(0, 0, 0, 0.08);
+}
+.alumni-story-card img {
+    width: 100%;
+    height: 200px;
+    object-fit: cover;
+    display: block;
+}
+.alumni-story-body {
+    padding: 18px 20px 22px;
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.alumni-story-tag {
+    font-size: 0.75rem;
+    font-weight: 700;
+    letter-spacing: 0.06em;
+    text-transform: uppercase;
+    color: var(--sps-blue);
+}
+.alumni-story-body h3 {
+    margin: 0;
+    font-size: 1.1rem;
+    line-height: 1.35;
+}
+.alumni-story-body p {
+    margin: 0;
+    font-size: 0.92rem;
+    line-height: 1.55;
+    color: #475569;
+}
+
 /* =========================================
    RESPONSIVE DESIGN (iPads & Phones)
    ========================================= */
@@ -1271,4 +1522,36 @@ html, body {
     .chs-table-wrap {
         padding: 0 20px !important;
     }
+
+    /* Alumni Mindmap Mobile */
+    .mindmap-wrapper { padding: 0 20px !important; }
+    .mindmap-stage {
+        height: auto !important;
+        padding: 64px 16px 28px !important;
+        display: grid;
+        grid-template-columns: repeat(2, 1fr);
+        gap: 20px;
+        justify-items: center;
+    }
+    .mindmap-lines, .mindmap-hint { display: none; }
+    .mm-center {
+        position: static;
+        transform: none;
+        grid-column: 1 / -1;
+        width: 120px;
+        height: 120px;
+        margin-bottom: 10px;
+    }
+    .mm-discipline, .mm-alumni {
+        position: relative;
+        top: auto !important;
+        left: auto !important;
+        transform: none !important;
+    }
+    .mm-discipline { width: 125px; height: 125px; font-size: 0.9rem; }
+    .mm-alumni:hover { transform: scale(1.05) !important; }
+
+    /* Featured Alumni Stories Mobile */
+    .alumni-stories-section { padding: 0 20px !important; }
+    .alumni-stories-grid { grid-template-columns: 1fr !important; gap: 22px !important; }
 }
