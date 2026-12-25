@@ -1051,4 +1051,25 @@ html, body {
     .cal-day { min-height: 55px; padding: 4px; font-size: 0.78rem; }
     .contact-info-section, .form-row { grid-template-columns: 1fr !important; }
     .contact-map iframe { height: 260px; }
+
+    /* Fix centered last line in paragraphs */
+    p, .text-block, .text-block p {
+        text-align: left !important;
+        text-align-last: left !important;
+    }
+
+    /* Homepage: stack top hero + latest news, and stack the 3 bottom cards */
+    .featured-story,
+    .bottom-card {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+        width: 100% !important;
+    }
+
+    /* Optional: put the big Welcome photo ABOVE Latest News on phones */
+    .featured-story {
+        order: -1;
+        min-height: 320px;
+    }
 }
