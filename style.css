@@ -997,6 +997,53 @@ body, html {
     display: block;
 }
 
+/* CHS Page Tables */
+.chs-table-wrap {
+    max-width: 1100px;
+    margin: 30px auto 50px;
+    padding: 0 30px;
+    overflow-x: auto;
+    box-sizing: border-box;
+}
+.chs-table {
+    width: 100%;
+    border-collapse: collapse;
+    font-size: 0.95rem;
+    color: var(--text-dark);
+}
+.chs-table th,
+.chs-table td {
+    border: 1px solid #cbd5e1;
+    padding: 12px 14px;
+    text-align: left;
+    vertical-align: middle;
+}
+.chs-table th {
+    background-color: var(--sps-blue);
+    color: #ffffff;
+    font-weight: 700;
+}
+
+/* Matrix Table (Centered columns + Shaded cells) */
+.chs-matrix th:not(:first-child),
+.chs-matrix td:not(:first-child) {
+    text-align: center;
+    min-width: 75px;
+}
+.chs-matrix td.shaded {
+    background-color: #d1d5db;
+}
+.chs-footnote {
+    font-size: 0.88rem;
+    color: #555;
+    margin-top: 12px;
+}
+.text-block a {
+    color: var(--sps-blue);
+    text-decoration: underline;
+    font-weight: 600;
+}
+
 /* =========================================
    RESPONSIVE DESIGN (iPads & Phones)
    ========================================= */
@@ -1219,5 +1266,9 @@ html, body {
         padding-left: 20px !important;
         padding-right: 20px !important;
         box-sizing: border-box;
+    }
+
+    .chs-table-wrap {
+        padding: 0 20px !important;
     }
 }
