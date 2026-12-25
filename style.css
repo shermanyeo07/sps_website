@@ -301,7 +301,7 @@ body, html {
 }
 
 .timeline-row + .timeline-row {
-    margin-top: -60px; /* Adjust between -80px and -160px to taste */
+    margin-top: -80px; /* Adjust between -80px and -160px to taste */
 }
 
 .timeline-item {
