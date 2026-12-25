@@ -896,6 +896,106 @@ body, html {
     opacity: 0.85;
 }
 
+/* Why SPS Page */
+.why-intro {
+    max-width: 1100px;
+    margin: 60px auto 40px;
+    padding: 0 30px;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--text-dark);
+    text-align: center;
+}
+.why-split {
+    max-width: 1100px;
+    margin: 40px auto 60px;
+    padding: 0 30px;
+    display: grid;
+    grid-template-columns: 1.3fr 1fr;
+    gap: 50px;
+    align-items: center;
+}
+.why-checklist {
+    list-style: none;
+    padding: 0;
+    margin: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+.why-checklist li {
+    display: flex;
+    align-items: flex-start;
+    gap: 14px;
+    font-size: 1.05rem;
+    line-height: 1.6;
+    color: var(--text-dark);
+}
+.why-checklist i {
+    color: var(--sps-blue);
+    font-size: 1.3rem;
+    margin-top: 3px;
+    flex-shrink: 0;
+}
+.why-image img {
+    width: 100%;
+    max-height: 360px;
+    object-fit: contain;
+    border-radius: 8px;
+    display: block;
+}
+.why-cta {
+    max-width: 900px;
+    margin: 50px auto 90px;
+    padding: 0 30px;
+    text-align: center;
+    font-size: 1.08rem;
+    line-height: 1.75;
+    color: var(--text-dark);
+}
+.cta-btn {
+    display: inline-block;
+    margin-top: 22px;
+    padding: 14px 36px;
+    background-color: var(--sps-blue);
+    color: #ffffff;
+    font-weight: 700;
+    font-size: 1.05rem;
+    text-decoration: none;
+    border-radius: 6px;
+    transition: opacity 0.2s ease;
+}
+.cta-btn:hover {
+    opacity: 0.85;
+}
+
+/* Testimonials Video Embed */
+.why-video {
+    max-width: 900px;
+    margin: 50px auto;
+    padding: 0 30px;
+    text-align: center;
+}
+.why-video h2 {
+    font-size: 2rem;
+    margin: 0 0 24px 0;
+    color: var(--sps-blue);
+}
+.video-wrapper {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 9;
+    border-radius: 8px;
+    overflow: hidden;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.08);
+}
+.video-wrapper iframe {
+    width: 100%;
+    height: 100%;
+    border: 0;
+    display: block;
+}
+
 /* =========================================
    RESPONSIVE DESIGN (iPads & Phones)
    ========================================= */
@@ -1095,4 +1195,28 @@ html, body {
     .cal-day { min-height: 55px; padding: 4px; font-size: 0.78rem; }
     .contact-info-section, .form-row { grid-template-columns: 1fr !important; }
     .contact-map iframe { height: 260px; }
+
+    /* Why SPS */
+    .why-intro, .why-split, .why-cta {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        box-sizing: border-box;
+    }
+    .why-split {
+        grid-template-columns: 1fr !important;
+        gap: 28px !important;
+    }
+    .why-image img { max-height: 240px; }
+    .why-cta { text-align: left !important; }
+    .cta-btn {
+        width: 100%;
+        text-align: center;
+        box-sizing: border-box;
+    }
+
+    .why-intro, .why-split, .why-video, .why-cta {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        box-sizing: border-box;
+    }
 }
