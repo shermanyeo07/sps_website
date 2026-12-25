@@ -902,133 +902,93 @@ html, body {
     overflow-x: hidden;
 }
 
-/* Tablets / iPads (<= 1024px) */
-@media (max-width: 1024px) {
-    .navbar {
-        flex-wrap: wrap;
-        gap: 12px;
-        padding: 12px 20px;
-    }
-    .nav-left, .nav-links {
-        flex-wrap: wrap;
-        gap: 14px;
-    }
-    .timeline-row + .timeline-row {
-        margin-top: -40px; /* Less aggressive overlap on iPad */
-    }
-    .tm-slide {
-        flex: 0 0 80%;
-        height: 300px;
-    }
-}
+.hamburger { display: none; }
 
-/* Phones (<= 768px) */
 @media (max-width: 768px) {
-    /* Navbar: stack cleanly */
+    /* Compact Mobile Navbar + Hamburger */
     .navbar {
-        flex-direction: column;
-        align-items: flex-start;
-        padding: 12px 16px;
+        flex-direction: row;
+        flex-wrap: wrap;
+        justify-content: space-between;
+        align-items: center;
+        padding: 10px 16px;
     }
-    .nav-left {
-        flex-direction: column;
-        align-items: flex-start;
-        width: 100%;
+    .nav-left { display: contents; }
+    .logo-container { order: 1; }
+    .logo-container img { height: 38px !important; width: auto; }
+    .hamburger {
+        display: block;
+        order: 2;
+        background: none;
+        border: none;
+        font-size: 1.5rem;
+        color: var(--text-dark);
+        cursor: pointer;
+        padding: 4px 8px;
     }
     .nav-links {
+        display: none;
+        order: 3;
         width: 100%;
-        justify-content: flex-start;
-        gap: 10px 16px;
-        font-size: 0.9rem;
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 12px;
+        padding-top: 14px;
     }
+    .navbar.nav-open .nav-links { display: flex; }
+    .dropdown-menu {
+        position: static;
+        box-shadow: none;
+        padding-left: 14px;
+        display: none;
+    }
+    .dropdown.open .dropdown-menu { display: flex; flex-direction: column; }
 
     /* Hero Banner */
     .hero-banner {
-        height: 220px;
-        padding: 0 16px;
+        height: 200px;
+        padding: 0 20px;
         text-align: center;
     }
-    .hero-banner h1 {
-        font-size: 1.9rem !important;
-    }
+    .hero-banner h1 { font-size: 1.85rem !important; }
 
-    /* History Timeline: collapse to 1 column */
-    .timeline-spine,
-    .timeline-item::before,
-    .timeline-item::after {
-        display: none;
-    }
-    .phylo-root {
-        width: 110px;
-        height: 110px;
-        margin-bottom: 30px;
-    }
-    .timeline-row {
-        grid-template-columns: 1fr;
-        margin-bottom: 35px;
-    }
-    .timeline-row + .timeline-row {
-        margin-top: 0;
-    }
-    .timeline-item.left,
-    .timeline-item.right {
-        grid-column: 1;
-        padding: 0;
-    }
-    .timeline-item.right h2,
-    .timeline-item.right p {
-        text-align: left;
-    }
-    .timeline-item.left .timeline-img,
-    .timeline-item.right .timeline-img {
-        clip-path: none; /* Clean rectangle on small screens */
-        border-radius: 6px;
-        height: 200px;
-    }
-
-    /* Modules Roadmap: stack vertically */
-    .roadmap-row,
-    .roadmap-year-row {
-        grid-template-columns: 1fr;
-    }
-    .roadmap-content {
-        padding: 20px 0 12px 0;
-    }
-    .roadmap-branch-col {
-        justify-content: flex-start;
-        padding: 0 0 24px 0;
-    }
-    .roadmap-branch-col::before,
-    .roadmap-branch-col::after {
-        display: none;
-    }
-    .roadmap-year-row .roadmap-branch-col {
-        padding: 20px 0 10px 0;
-    }
-
-    /* Events Carousel & Calendar */
-    .tm-slide {
-        flex: 0 0 88%;
-        height: 230px;
-    }
-    .tm-overlay h3 { font-size: 1.15rem; }
-    .tm-overlay p { font-size: 0.85rem; }
-    .cal-day {
-        min-height: 55px;
-        padding: 4px;
-        font-size: 0.78rem;
-    }
-
-    /* Contact Page & Polygon Containers */
-    .contact-info-section,
-    .contact-staff,
+    /* Fix Edge-to-Edge Text & Stacked Polygons */
     .polygon-container,
-    .form-row {
+    .text-block,
+    .encyclopedia-section,
+    .contact-info-section,
+    .contact-form-section {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+        box-sizing: border-box;
+    }
+    .polygon-container {
+        flex-direction: column !important;
+        gap: 20px !important;
+        margin: 40px auto !important;
+    }
+    .polygon-img,
+    .polygon-img.slant-right {
+        width: 100% !important;
+        height: 240px !important;
+        clip-path: none !important;
+        border-radius: 8px;
+    }
+    p { text-align: left !important; }
+
+    /* History, Modules, Events, Contact */
+    .timeline-spine, .timeline-item::before, .timeline-item::after,
+    .roadmap-branch-col::before, .roadmap-branch-col::after { display: none; }
+    .timeline-row, .roadmap-row, .roadmap-year-row,
+    .contact-info-section, .form-row {
         grid-template-columns: 1fr !important;
-        flex-direction: column;
-        gap: 24px !important;
+        margin-top: 0 !important;
     }
-    .contact-map iframe {
-        height: 260px;
+    .timeline-item.left, .timeline-item.right { grid-column: 1; padding: 0 20px; }
+    .timeline-item.left .timeline-img, .timeline-item.right .timeline-img {
+        clip-path: none !important; border-radius: 8px; height: 200px;
     }
+    .tm-slide { flex: 0 0 88%; height: 230px; }
+    .cal-day { min-height: 55px; padding: 4px; font-size: 0.78rem; }
+    .contact-map iframe { height: 260px; }
 }
