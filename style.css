@@ -150,6 +150,10 @@ body, html {
     background-color: #fdfbf3;
 }
 
+.navbar, .logo-container a, .nav-links a, .dropdown-toggle {
+    white-space: nowrap;
+}
+
 /* Opposite slant for right-aligned images */
 .polygon-img.slant-right {
     clip-path: polygon(0 0, 90% 0, 100% 100%, 10% 100%);
@@ -903,7 +907,7 @@ html, body {
 
 .hamburger { display: none; }
 
-@media (max-width: 768px) {
+@media (max-width: 1366px) {
     .navbar {
         flex-direction: row;
         flex-wrap: wrap;
