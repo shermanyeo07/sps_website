@@ -896,7 +896,6 @@ body, html {
    RESPONSIVE DESIGN (iPads & Phones)
    ========================================= */
 
-/* Prevent horizontal overflow globally */
 html, body {
     max-width: 100%;
     overflow-x: hidden;
@@ -947,6 +946,7 @@ html, body {
     /* 2. Global Text & Alignment Fix */
     p, .text-block, .text-block p {
         text-align: left !important;
+        text-align-last: left !important;
         hyphens: none;
         line-height: 1.65;
     }
@@ -960,9 +960,9 @@ html, body {
         box-sizing: border-box;
     }
 
-    /* 3. Hero Banner & Homepage Photo */
+    /* 3. Hero Banner */
     .hero-banner, .hero {
-        min-height: 240px !important;
+        min-height: 220px !important;
         height: auto !important;
         padding: 40px 20px !important;
         background-size: cover !important;
@@ -971,16 +971,43 @@ html, body {
     }
     .hero-banner h1, .hero h1 { font-size: 1.85rem !important; }
 
-    /* 4. Homepage Cards & ONV Mission/Vision (Stack into 1 column) */
-    .card-grid, .cards-grid, .features-grid,
+    /* 4. Homepage Layout (Stack Featured Story, Latest News & Bottom Cards) */
+    *:has(> .featured-story) {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+        width: 100% !important;
+        padding: 0 20px !important;
+        box-sizing: border-box;
+    }
+    .featured-story {
+        order: -1; /* Places big Welcome photo above Latest News */
+        width: 100% !important;
+        min-height: 320px !important;
+    }
+    .story-list {
+        width: 100% !important;
+    }
+    .bottom-grid {
+        display: grid !important;
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+        width: 100% !important;
+        padding: 0 20px !important;
+        box-sizing: border-box;
+    }
+    .bottom-card {
+        width: 100% !important;
+    }
+
+    /* 5. ONV Mission/Vision & Polygon Containers */
     .mission-vision, .mv-container, .split-container {
         display: grid !important;
         grid-template-columns: 1fr !important;
         gap: 24px !important;
         padding: 0 20px !important;
+        box-sizing: border-box;
     }
-
-    /* 5. Polygon Containers */
     .polygon-container {
         flex-direction: column !important;
         gap: 20px !important;
@@ -993,7 +1020,7 @@ html, body {
         border-radius: 8px;
     }
 
-    /* 6. History Timeline (Force Left Align + Proper Spacing) */
+    /* 6. History Timeline */
     .timeline-spine, .timeline-item::before, .timeline-item::after {
         display: none !important;
     }
@@ -1024,7 +1051,7 @@ html, body {
         margin: 12px 0;
     }
 
-    /* 7. Modules Roadmap (Align Icon, Text & Button on One Clean Edge) */
+    /* 7. Modules Roadmap */
     .roadmap-row, .roadmap-year-row {
         grid-template-columns: 1fr !important;
     }
@@ -1051,25 +1078,4 @@ html, body {
     .cal-day { min-height: 55px; padding: 4px; font-size: 0.78rem; }
     .contact-info-section, .form-row { grid-template-columns: 1fr !important; }
     .contact-map iframe { height: 260px; }
-
-    /* Fix centered last line in paragraphs */
-    p, .text-block, .text-block p {
-        text-align: left !important;
-        text-align-last: left !important;
-    }
-
-    /* Homepage: stack top hero + latest news, and stack the 3 bottom cards */
-    .featured-story,
-    .bottom-card {
-        display: grid !important;
-        grid-template-columns: 1fr !important;
-        gap: 24px !important;
-        width: 100% !important;
-    }
-
-    /* Optional: put the big Welcome photo ABOVE Latest News on phones */
-    .featured-story {
-        order: -1;
-        min-height: 320px;
-    }
 }
