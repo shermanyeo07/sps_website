@@ -224,26 +224,38 @@
         const track = document.getElementById("tmTrack");
         const slides = Array.from(track.children);
         const dotsContainer = document.getElementById("tmDots");
-        let activeIndex = 0; // Start on middle slide
+        let activeIndex = 0;
 
         slides.forEach((_, idx) => {
             const dot = document.createElement("button");
             dot.classList.add("tm-dot");
-            dot.addEventListener("click", () => goToSlide(idx));
+            dot.addEventListener("click", () => {
+                goToSlide(idx);
+                resetTimer();
+            });
             dotsContainer.appendChild(dot);
         });
 
         const dots = Array.from(dotsContainer.children);
 
-        function goToSlide(index) {
+        function goToSlide(index, instant = false) {
             activeIndex = (index + slides.length) % slides.length;
             slides.forEach((s, i) => s.classList.toggle("active", i === activeIndex));
             dots.forEach((d, i) => d.classList.toggle("active", i === activeIndex));
+
+            if (instant) {
+                track.style.transition = "none";
+            }
 
             const slideWidth = slides[0].offsetWidth + 24; // width + 12px margin each side
             const viewportCenter = track.parentElement.offsetWidth / 2;
             const offset = viewportCenter - (activeIndex * slideWidth + slideWidth / 2);
             track.style.transform = `translateX(${offset}px)`;
+
+            if (instant) {
+                void track.offsetWidth; // Force reflow before re-enabling transition
+                track.style.transition = "";
+            }
         }
 
         let autoRotate = setInterval(() => goToSlide(activeIndex + 1), 4000);
@@ -253,15 +265,22 @@
             autoRotate = setInterval(() => goToSlide(activeIndex + 1), 4000);
         }
 
-        // Pause on hover
         const viewport = document.querySelector(".tm-viewport");
         viewport.addEventListener("mouseenter", () => clearInterval(autoRotate));
         viewport.addEventListener("mouseleave", resetTimer);
 
-        document.getElementById("tmPrev").addEventListener("click", () => goToSlide(activeIndex - 1));
-        document.getElementById("tmNext").addEventListener("click", () => goToSlide(activeIndex + 1));
-        window.addEventListener("resize", () => goToSlide(activeIndex));
-        goToSlide(activeIndex);
+        document.getElementById("tmPrev").addEventListener("click", () => {
+            goToSlide(activeIndex - 1);
+            resetTimer();
+        });
+        document.getElementById("tmNext").addEventListener("click", () => {
+            goToSlide(activeIndex + 1);
+            resetTimer();
+        });
+
+        window.addEventListener("resize", () => goToSlide(activeIndex, true));
+        window.addEventListener("load", () => goToSlide(activeIndex, true));
+        goToSlide(activeIndex, true);
     </script>
 
 </body>
