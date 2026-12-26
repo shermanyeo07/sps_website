@@ -1295,6 +1295,161 @@ body, html {
     color: #475569;
 }
 
+.faq-intro {
+    max-width: 1100px;
+    margin: 40px auto 24px;
+    padding: 0 30px;
+    font-size: 1rem;
+    color: var(--text-dark);
+    box-sizing: border-box;
+}
+.faq-intro a {
+    color: var(--sps-blue);
+    font-weight: 600;
+    text-decoration: underline;
+}
+
+/* Filter Buttons */
+.faq-filters {
+    max-width: 1100px;
+    margin: 0 auto 45px;
+    padding: 0 30px;
+    display: flex;
+    flex-wrap: wrap;
+    gap: 14px;
+    box-sizing: border-box;
+}
+.faq-filter-btn {
+    flex: 1 1 160px;
+    padding: 14px 18px;
+    background-color: var(--sps-blue);
+    color: #ffffff;
+    border: 2px solid var(--sps-blue);
+    font-size: 0.98rem;
+    font-weight: 700;
+    cursor: pointer;
+    transition: background 0.2s ease, color 0.2s ease, transform 0.15s ease;
+    text-align: center;
+}
+.faq-filter-btn:hover {
+    opacity: 0.9;
+    transform: translateY(-1px);
+}
+.faq-filter-btn.active {
+    background-color: #1e293b;
+    border-color: #1e293b;
+    color: #ffffff;
+}
+
+/* FAQ Sections (Accordion Left + Slanted Polygon Image Right) */
+.faq-container {
+    max-width: 1100px;
+    margin: 0 auto 60px;
+    padding: 0 30px;
+    box-sizing: border-box;
+}
+.faq-section {
+    display: grid;
+    grid-template-columns: 1.35fr 1fr;
+    gap: 40px;
+    align-items: start;
+    margin-bottom: 60px;
+}
+.faq-section.hidden {
+    display: none;
+}
+.faq-section-title {
+    font-size: 1.5rem;
+    color: var(--sps-blue);
+    margin: 0 0 18px 0;
+    border-bottom: 2px solid var(--sps-blue);
+    padding-bottom: 8px;
+}
+
+/* Accordion Items */
+.faq-item {
+    border-bottom: 1px solid #e2e8f0;
+}
+.faq-question {
+    width: 100%;
+    background: none;
+    border: none;
+    padding: 16px 0;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 14px;
+    text-align: left;
+    font-size: 1.05rem;
+    font-weight: 700;
+    color: var(--sps-blue);
+    cursor: pointer;
+}
+.faq-question i {
+    font-size: 0.9rem;
+    transition: transform 0.25s ease;
+    flex-shrink: 0;
+}
+.faq-item.open .faq-question i {
+    transform: rotate(180deg);
+}
+.faq-answer {
+    max-height: 0;
+    overflow: hidden;
+    transition: max-height 0.3s ease, padding 0.3s ease;
+    color: var(--text-dark);
+    font-size: 0.96rem;
+    line-height: 1.65;
+}
+.faq-item.open .faq-answer {
+    max-height: 500px;
+    padding-bottom: 18px;
+}
+.faq-answer p {
+    margin: 0;
+}
+
+.faq-visual {
+    width: 100%;
+    height: 300px;
+    object-fit: cover;
+    clip-path: polygon(12% 0, 100% 0, 100% 100%, 0 100%);
+    display: block;
+}
+/* Alternate image to the left on every even FAQ section */
+.faq-section:nth-child(even) {
+    grid-template-columns: 1fr 1.35fr;
+}
+.faq-section:nth-child(even) .faq-visual {
+    order: -1;
+    clip-path: polygon(0 0, 88% 0, 100% 100%, 0 100%);
+}
+
+/* Bottom Contact CTA */
+.faq-cta {
+    max-width: 900px;
+    margin: 20px auto 90px;
+    padding: 40px 30px;
+    background: #f8fafc;
+    border: 1px solid #e2e8f0;
+    border-radius: 10px;
+    text-align: center;
+    box-sizing: border-box;
+}
+.faq-cta h2 {
+    margin: 0 0 10px 0;
+    color: var(--text-dark);
+    font-size: 1.6rem;
+}
+.faq-cta p {
+    margin: 0 0 20px 0;
+    color: #475569;
+    font-size: 1rem;
+}
+.faq-section {
+    align-items: center;
+}
+
 /* =========================================
    RESPONSIVE DESIGN (iPads & Phones)
    ========================================= */
@@ -1566,4 +1721,38 @@ html, body {
     }
     .mm-discipline { width: 120px; height: 120px; font-size: 0.9rem; }
     .mm-alumni:hover { transform: scale(1.05) !important; }
+
+    /* FAQ Mobile */
+    .faq-intro, .faq-filters, .faq-container {
+        padding-left: 20px !important;
+        padding-right: 20px !important;
+    }
+    .faq-filter-btn {
+        flex: 1 1 calc(50% - 7px);
+        padding: 12px 10px;
+        font-size: 0.9rem;
+    }
+    .faq-cta {
+        margin: 10px 20px 70px;
+        padding: 30px 20px;
+        text-align: center !important;
+    }
+    .faq-cta p {
+        text-align: center !important;
+        text-align-last: center !important;
+    }
+    .faq-section {
+        grid-template-columns: 1fr !important;
+        gap: 24px !important;
+        margin-bottom: 45px;
+    }
+    .faq-visual {
+        height: 210px;
+        clip-path: none;
+        border-radius: 8px;
+    }
+    .faq-section:nth-child(even) .faq-visual {
+        order: 0;
+        clip-path: none;
+    }
 }
