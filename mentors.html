@@ -4,11 +4,9 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>SPS | Mentors</title>
-    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="style.css?v=2">
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0/css/all.min.css">
 </head>
-
-<script src="nav.js"></script>
 
 <body>
 
@@ -191,7 +189,7 @@
                 const cardCategory = card.getAttribute('data-category');
                 
                 // Always show if it's a head mentor, or if 'all' is selected, or if the category matches
-                if (cardCategory === 'head' || category === 'all' || cardCategory === category) {
+                if (category === 'all' || cardCategory === category) {
                     card.style.display = 'flex';
                 } else {
                     card.style.display = 'none';
@@ -199,5 +197,7 @@
             });
         }
     </script>
+
+    <script src="nav.js?v=2"></script>
 </body>
 </html>
